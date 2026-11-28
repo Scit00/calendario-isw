@@ -10,6 +10,8 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 ## Estado actual
 
+- **CAMBIO DE RUMBO (2026-11-28):** pasar a app de escritorio (Electron) con los datos en un archivo local `calendario.json` (portátil / OneDrive / Google Drive). Todo lo de Google Calendar queda obsoleto. **Seguir `docs/prompt-app-escritorio.md`** (Sprint A en adelante). Lo de abajo describe el estado anterior.
+
 - Sprint 0 terminado.
 - Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
 - Sprint 1 terminado (T-05 a T-08). La app conecta con Google, crea `ISW · Periodos` y tiene la pantalla "Fechas del curso" (C1/C2: clases, ordinarios, extraordinarios). Falta que el usuario meta sus fechas reales. Permisos: `calendar.app.created` + `calendar.calendarlist.readonly`. App OAuth en modo Prueba con el usuario como tester; falta página de privacidad para publicarla.
