@@ -16,3 +16,4 @@ Formato: fecha · decisión · motivo · alternativa descartada
 - **2026-11-28 · La app crea los calendarios `ISW · …`.** SPK-01: el conector de Claude no puede crear calendarios, solo eventos. El conector está vinculado al Gmail personal (zona Europe/Madrid).
 - **2026-11-28 · oxlint en vez de ESLint.** Es el linter que trae la plantilla actual de Vite; más rápido y sin configuración extra. Descartado: ESLint.
 - **2026-11-28 · Repo GitHub `calendario-isw`, app en `/calendario-isw/`.** GitHub Pages gratis exige repo público; no hay secretos en el código (el Client ID de OAuth es público por diseño).
+- **2026-11-28 · Identidad anónima en Git.** Repo público: commits como `Scit00 <87876580+Scit00@users.noreply.github.com>` (config local del repo). Historial reescrito para quitar nombre y email personales. No poner datos personales en código, docs ni commits.

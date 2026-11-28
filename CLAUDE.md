@@ -10,8 +10,9 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 ## Estado actual
 
-- Fase: Sprint 0 casi terminado. Hecho: T-01, T-03, SPK-01.
-- Pendiente Sprint 0: T-02 (crear repo en GitHub, subir y activar Pages; requiere `gh auth login` del usuario y su OK para publicar) y T-04 (el usuario sigue `docs/guia-google-cloud.md` y pega el Client ID en `.env.local`).
+- Fase: Sprint 0 casi terminado. Hecho: T-01, T-02, T-03, SPK-01.
+- Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
+- Pendiente Sprint 0: T-04 (el usuario sigue `docs/guia-google-cloud.md` y pega el Client ID en `.env.local`).
 - Siguiente: Sprint 1.
 
 ## Reglas de trabajo
@@ -27,7 +28,7 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 ## Notas
 
-- El proyecto tiene su propio repo git (rama `main`). `C:\Users\HP` también es un repo git (probablemente accidental); no tocarlo.
+- El proyecto tiene su propio repo git (rama `main`), con identidad anónima `Scit00` + email noreply en la config local. No usar el nombre ni el email personales. `C:\Users\HP` también es un repo git (probablemente accidental); no tocarlo.
 - Node y gh están en `C:\Program Files\nodejs` y `C:\Program Files\GitHub CLI`; si no aparecen en el PATH de la shell, añadirlos.
 - `npm audit`: 4 avisos moderados en `workbox-build` (solo build, vía vite-plugin-pwa). Revisar cuando salga versión corregida.
 - Conector de Calendar de Claude: sin `extendedProperties` y sin crear calendarios (ver decisiones).

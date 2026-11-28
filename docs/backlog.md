@@ -6,7 +6,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 ## Sprint 0 — Preparación y validación técnica (~1 semana)
 
 - [x] T-01 Repo, Vite + React + TS, oxlint/Prettier, Vitest, Playwright (2)
-- [~] T-02 CI GitHub Actions (lint, tests, build) + despliegue GitHub Pages (2)
+- [x] T-02 CI GitHub Actions (lint, tests, build) + despliegue GitHub Pages (2) → https://scit00.github.io/calendario-isw/
 - [x] T-03 PWA: manifest + service worker básico (1)
 - [~] T-04 Google Cloud: proyecto, OAuth client, permiso `calendar.app.created`, app "En producción" — **lo hace el usuario con guía** (2) → guía en `docs/guia-google-cloud.md`
 - [x] SPK-01 Prueba: qué campos escribe el conector de Claude (metadatos ocultos o solo descripción) (2) → solo descripción; el conector no crea calendarios
