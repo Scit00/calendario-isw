@@ -108,6 +108,8 @@ export interface Evento {
   status?: 'confirmed' | 'tentative' | 'cancelled'
   updated?: string
   reminders?: { useDefault: boolean; overrides?: { method: 'popup' | 'email'; minutes: number }[] }
+  /** 'transparent' = no aparece como "ocupado" */
+  transparency?: 'opaque' | 'transparent'
 }
 
 export type EventoNuevo = Omit<Evento, 'id' | 'updated' | 'recurringEventId' | 'status'>

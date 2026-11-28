@@ -12,7 +12,8 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 - Sprint 0 terminado.
 - Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
-- Sprint 1: T-05, T-06 y T-07 hechas; login probado con la cuenta real. T-08: `ISW · Periodos` ya existe (creado desde la app, Claude también lo ve); faltan las fases C1/C2. Permisos: `calendar.app.created` + `calendar.calendarlist.readonly`. App OAuth en modo Prueba con el usuario como tester; falta página de privacidad para publicarla.
+- Sprint 1 terminado (T-05 a T-08). La app conecta con Google, crea `ISW · Periodos` y tiene la pantalla "Fechas del curso" (C1/C2: clases, ordinarios, extraordinarios). Falta que el usuario meta sus fechas reales. Permisos: `calendar.app.created` + `calendar.calendarlist.readonly`. App OAuth en modo Prueba con el usuario como tester; falta página de privacidad para publicarla.
+- Siguiente: Sprint 2 (asignaturas y vista de calendario).
 - Pendiente del usuario: ajustes de email en GitHub, y decidir si se recrea el repo para borrar 2 commits antiguos con su nombre (cfcdcf8, 8e26209) que GitHub aún sirve por SHA.
 
 ## Reglas de trabajo

@@ -82,16 +82,16 @@ Contexto: uso personal (1 usuario), cuenta Google personal, 2 PCs + móvil, edit
 
 ## 4. Convención de datos en Google Calendar
 
-| Entidad                     | Representación                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Asignatura                  | Calendario secundario `ISW · <Nombre>`. Color = color del calendario. Código, ECTS, grupo, cuatrimestre y aprobada en metadatos |
-| PeriodoAcadémico            | Calendario `ISW · Periodos` con eventos de varios días: `[DOCENCIA C1]`, `[ORD C1]`, `[EXT C1]` (ídem C2)                       |
-| SesiónClase                 | Evento recurrente `[T]` / `[P]` / `[L]` + nombre; fin de la recurrencia = fin de Docencia                                       |
-| ExcepciónSesión             | Excepción nativa de Google                                                                                                      |
-| Examen                      | `[EXAMEN·ORD]` / `[EXAMEN·EXT]` + nombre; peso en metadatos                                                                     |
-| Entrega / Parcial / Festivo | `[ENTREGA]` / `[PARCIAL]` / `[FESTIVO]`; peso y estado en metadatos                                                             |
-| Recordatorio                | Nativos. Por defecto: examen 7 d y 1 d antes; entrega 2 d y 2 h antes                                                           |
-| Configuración               | Solo local: tema, vista por defecto                                                                                             |
+| Entidad                     | Representación                                                                                                                                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asignatura                  | Calendario secundario `ISW · <Nombre>`. Color = color del calendario. Código, ECTS, grupo, cuatrimestre y aprobada en metadatos                                                                                                   |
+| PeriodoAcadémico            | Calendario `ISW · Periodos` con eventos de día completo (no marcan "ocupado"): `[DOCENCIA C1] 2026-27`, `[ORD C1] 2026-27`, `[EXT C1] 2026-27` (ídem C2). El texto tras la etiqueta es el curso académico (empieza en septiembre) |
+| SesiónClase                 | Evento recurrente `[T]` / `[P]` / `[L]` + nombre; fin de la recurrencia = fin de Docencia                                                                                                                                         |
+| ExcepciónSesión             | Excepción nativa de Google                                                                                                                                                                                                        |
+| Examen                      | `[EXAMEN·ORD]` / `[EXAMEN·EXT]` + nombre; peso en metadatos                                                                                                                                                                       |
+| Entrega / Parcial / Festivo | `[ENTREGA]` / `[PARCIAL]` / `[FESTIVO]`; peso y estado en metadatos                                                                                                                                                               |
+| Recordatorio                | Nativos. Por defecto: examen 7 d y 1 d antes; entrega 2 d y 2 h antes                                                                                                                                                             |
+| Configuración               | Solo local: tema, vista por defecto                                                                                                                                                                                               |
 
 **Metadatos** (validado en SPK-01): una única línea al final de la descripción, con formato
 `isw: clave=valor; clave=valor`. Ejemplos:

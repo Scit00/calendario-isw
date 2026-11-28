@@ -3,6 +3,7 @@ import { CLIENT_ID } from './config'
 import { NOMBRE_PERIODOS, parseNombreCalendario } from './convencion'
 import { cargarGis, cerrarSesion, ErrorAuth, leerToken, pedirToken } from './google/auth'
 import { crearCalendario, listarCalendarios, type Calendario } from './google/calendarApi'
+import { FormularioPeriodos } from './periodos/FormularioPeriodos'
 
 type Estado =
   | { fase: 'desconectado' }
@@ -68,7 +69,7 @@ function App() {
   )
 }
 
-/** Pantalla provisional (Sprint 1): comprueba que la app lee y crea calendarios en Google. */
+/** Tras conectar: busca el calendario de periodos (o lo crea) y muestra las fechas del curso. */
 function Conexion({ onError }: { onError: (mensaje: string) => void }) {
   const [calendarios, setCalendarios] = useState<Calendario[] | null>(null)
   const [creando, setCreando] = useState(false)
@@ -102,33 +103,20 @@ function Conexion({ onError }: { onError: (mensaje: string) => void }) {
 
   if (!calendarios) return <p>Comprobando tu calendario…</p>
 
-  const tienePeriodos = calendarios.some(
-    (c) => parseNombreCalendario(c.summary)?.tipo === 'PERIODOS',
-  )
+  const periodos = calendarios.find((c) => parseNombreCalendario(c.summary)?.tipo === 'PERIODOS')
+
+  if (periodos) return <FormularioPeriodos calendarioId={periodos.id} onError={onError} />
 
   return (
     <section className="tarjeta">
       <p>✅ Conectado con Google.</p>
-      {calendarios.length === 0 ? (
-        <p>Todavía no hay calendarios de la app.</p>
-      ) : (
-        <>
-          <p>Calendarios de la app en tu Google Calendar:</p>
-          <ul>
-            {calendarios.map((c) => (
-              <li key={c.id}>
-                <span className="muestra" style={{ background: c.backgroundColor }} />
-                {c.summary}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {!tienePeriodos && (
-        <button type="button" onClick={crearPeriodos} disabled={creando}>
-          {creando ? 'Creando…' : `Crear calendario "${NOMBRE_PERIODOS}"`}
-        </button>
-      )}
+      <p>
+        Para empezar, la app creará en tu Google Calendar el calendario "{NOMBRE_PERIODOS}", donde
+        se guardan las fechas de cada cuatrimestre.
+      </p>
+      <button type="button" onClick={crearPeriodos} disabled={creando}>
+        {creando ? 'Creando…' : 'Empezar'}
+      </button>
     </section>
   )
 }
