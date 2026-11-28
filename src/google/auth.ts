@@ -2,7 +2,7 @@
 // El token de acceso dura ~1 h; se guarda en localStorage para no pedirlo en cada recarga
 // y se renueva con prompt '' (si ya diste permiso, Google no vuelve a preguntar).
 
-import { CLIENT_ID, SCOPE_CALENDARIO } from '../config'
+import { CLIENT_ID, SCOPES } from '../config'
 
 const GIS_URL = 'https://accounts.google.com/gsi/client'
 const CLAVE = 'isw.token'
@@ -21,21 +21,32 @@ export class ErrorAuth extends Error {
 interface TokenGuardado {
   token: string
   expira: number
+  /** Permisos concedidos, separados por espacios (como los devuelve Google) */
+  scopes: string
 }
 
 // ---- Almacenamiento del token ----
 
+/** Token guardado si sigue vigente y tiene todos los permisos que la app necesita ahora.
+ *  Si en una versión nueva se añade un permiso, los tokens antiguos dejan de valer solos. */
 export function leerToken(ahora = Date.now()): string | null {
   try {
     const t = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as TokenGuardado | null
-    return t && typeof t.token === 'string' && t.expira - MARGEN_MS > ahora ? t.token : null
+    if (!t || typeof t.token !== 'string' || t.expira - MARGEN_MS <= ahora) return null
+    const concedidos = (t.scopes ?? '').split(' ')
+    return SCOPES.every((s) => concedidos.includes(s)) ? t.token : null
   } catch {
     return null
   }
 }
 
-export function guardarToken(token: string, expiraEnSeg: number, ahora = Date.now()): void {
-  const guardado: TokenGuardado = { token, expira: ahora + expiraEnSeg * 1000 }
+export function guardarToken(
+  token: string,
+  expiraEnSeg: number,
+  scopes: string,
+  ahora = Date.now(),
+): void {
+  const guardado: TokenGuardado = { token, expira: ahora + expiraEnSeg * 1000, scopes }
   localStorage.setItem(CLAVE, JSON.stringify(guardado))
 }
 
@@ -77,19 +88,19 @@ export async function pedirToken(): Promise<string> {
   return new Promise((resolve, reject) => {
     const cliente = oauth2.initTokenClient({
       client_id: CLIENT_ID,
-      scope: SCOPE_CALENDARIO,
+      scope: SCOPES.join(' '),
       callback: (r) => {
         if (r.error || !r.access_token) {
           reject(new ErrorAuth(r.error ?? 'sin_token', r.error_description))
-        } else if (!oauth2.hasGrantedAllScopes(r, SCOPE_CALENDARIO)) {
+        } else if (!oauth2.hasGrantedAllScopes(r, ...SCOPES)) {
           reject(
             new ErrorAuth(
               'permiso_denegado',
-              'Hace falta marcar el permiso de calendarios para que la app funcione',
+              'Hace falta marcar todas las casillas de permisos para que la app funcione',
             ),
           )
         } else {
-          guardarToken(r.access_token, Number(r.expires_in ?? 3600))
+          guardarToken(r.access_token, Number(r.expires_in ?? 3600), r.scope ?? SCOPES.join(' '))
           resolve(r.access_token)
         }
       },

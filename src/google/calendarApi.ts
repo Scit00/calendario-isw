@@ -54,6 +54,12 @@ export async function llamar<T>(ruta: string, { metodo = 'GET', query, cuerpo }:
     } catch {
       // cuerpo vacío o no JSON
     }
+    if (r.status === 403 && /insufficient.*scope|insufficient permission/i.test(mensaje)) {
+      // El token no tiene algún permiso: se descarta para que el siguiente intento lo pida.
+      borrarToken()
+      mensaje =
+        'Falta un permiso de Google. Pulsa "Conectar con Google" y marca todas las casillas.'
+    }
     throw new ErrorApi(r.status, mensaje)
   }
   if (r.status === 204) return undefined as T

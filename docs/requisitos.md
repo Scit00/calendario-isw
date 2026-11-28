@@ -77,7 +77,7 @@ Contexto: uso personal (1 usuario), cuenta Google personal, 2 PCs + móvil, edit
 ## 3. Requisitos no funcionales
 
 - **Rendimiento:** caché local; arranque < 1 s, también sin red
-- **Seguridad:** OAuth2 con permiso `calendar.app.created` (solo calendarios creados por la app); sin servidor propio
+- **Seguridad:** OAuth2 con permisos `calendar.app.created` (solo calendarios creados por la app) y `calendar.calendarlist.readonly` (ver la lista de calendarios, sin eventos); sin servidor propio
 - **UX:** mobile-first, WCAG 2.1 AA, crear evento en ≤ 3 toques
 
 ## 4. Convención de datos en Google Calendar
@@ -110,7 +110,7 @@ Eventos que no siguen la convención → la app los muestra como "sin clasificar
 
 - React + TypeScript + Vite, PWA instalable; FullCalendar
 - Google Calendar API + caché IndexedDB (Dexie.js)
-- Google Identity Services; app OAuth publicada "En producción" sin verificar (evita caducidad de 7 días del modo prueba)
+- Google Identity Services; app OAuth en modo "Prueba" con el usuario como tester (provisional; objetivo: "En producción" sin verificar)
 - Claude: conectores Google Calendar y Gmail
 - Hosting: GitHub Pages (estático)
 - Calidad: Vitest, Playwright, oxlint + Prettier, GitHub Actions

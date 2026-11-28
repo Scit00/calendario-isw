@@ -19,7 +19,7 @@ No crees ni compartas un _client secret_: la app es estática y no lo usa.
   - Correo de asistencia y de contacto del desarrollador: tu Gmail personal
 - **Público (Audience)**: tipo **Externo**.
 - **Acceso a datos (Data access) → Añadir o quitar permisos**: añade a mano
-  `https://www.googleapis.com/auth/calendar.app.created`
+  `https://www.googleapis.com/auth/calendar.app.created` y `https://www.googleapis.com/auth/calendar.calendarlist.readonly`
 - **Público → Publicar aplicación** → estado **En producción**.
   - No pidas la verificación. Al iniciar sesión verás "Google no ha verificado esta app": pulsa _Configuración avanzada → Ir a Calendario ISW_. Es normal porque solo la usas tú.
 

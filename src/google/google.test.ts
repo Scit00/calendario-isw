@@ -5,24 +5,33 @@ vi.mock('./auth', async (original) => ({
   obtenerToken: vi.fn(),
 }))
 
+import { SCOPES } from '../config'
 import { borrarToken, guardarToken, leerToken, obtenerToken } from './auth'
 import { ErrorApi, listarCalendarios, llamar } from './calendarApi'
 
 describe('token guardado', () => {
+  const TODOS = SCOPES.join(' ')
   beforeEach(() => localStorage.clear())
 
   it('devuelve el token mientras no caduque, con 1 min de margen', () => {
     const ahora = 1_000_000
-    guardarToken('abc', 3600, ahora)
+    guardarToken('abc', 3600, TODOS, ahora)
     expect(leerToken(ahora)).toBe('abc')
     expect(leerToken(ahora + 3600_000 - 61_000)).toBe('abc')
     expect(leerToken(ahora + 3600_000 - 59_000)).toBeNull()
   })
 
+  it('descarta tokens sin todos los permisos (p. ej. de una versión anterior)', () => {
+    guardarToken('viejo', 3600, SCOPES[0])
+    expect(leerToken()).toBeNull()
+    localStorage.setItem('isw.token', JSON.stringify({ token: 'x', expira: Date.now() + 3600_000 }))
+    expect(leerToken()).toBeNull()
+  })
+
   it('ignora datos corruptos y permite borrar', () => {
     localStorage.setItem('isw.token', '{no es json')
     expect(leerToken()).toBeNull()
-    guardarToken('abc', 3600)
+    guardarToken('abc', 3600, TODOS)
     borrarToken()
     expect(leerToken()).toBeNull()
   })
@@ -65,10 +74,19 @@ describe('llamadas a Google Calendar', () => {
   })
 
   it('traduce los errores de Google', async () => {
-    fetchMock.mockResolvedValue(respuesta(403, { error: { message: 'Insufficient Permission' } }))
+    fetchMock.mockResolvedValue(respuesta(404, { error: { message: 'Not Found' } }))
     const error = await llamar('/x').catch((e: unknown) => e)
     expect(error).toBeInstanceOf(ErrorApi)
-    expect(error).toMatchObject({ estado: 403, message: 'Insufficient Permission' })
+    expect(error).toMatchObject({ estado: 404, message: 'Not Found' })
+  })
+
+  it('si falta un permiso, descarta el token y lo explica en español', async () => {
+    localStorage.setItem('isw.token', '{}')
+    fetchMock.mockResolvedValue(
+      respuesta(403, { error: { message: 'Request had insufficient authentication scopes.' } }),
+    )
+    await expect(llamar('/x')).rejects.toThrow(/Falta un permiso de Google/)
+    expect(localStorage.getItem('isw.token')).toBeNull()
   })
 
   it('204 sin cuerpo devuelve undefined', async () => {
