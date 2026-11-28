@@ -15,10 +15,10 @@ Entregable: app vacía desplegada + convención validada con Claude.
 
 ## Sprint 1 — Autenticación y datos en Google
 
-- [~] T-05 Login Google Identity Services + renovación silenciosa del token (3) → `src/google/auth.ts`; falta probarlo con la cuenta real
+- [x] T-05 Login Google Identity Services + renovación silenciosa del token (3) → `src/google/auth.ts`; probado con la cuenta real
 - [x] T-06 Cliente Google Calendar API: calendarios y eventos CRUD (5) → `src/google/calendarApi.ts`
 - [x] T-07 Módulo de convención: leer/escribir prefijos y línea `isw:` de la descripción (5) → `src/convencion/`, 23 tests
-- [~] T-08 Crear (desde la app) `ISW · Periodos` y definir C1/C2 con fases Docencia, ORD, EXT (3) → botón para crear `ISW · Periodos`; faltan las fases
+- [~] T-08 Crear (desde la app) `ISW · Periodos` y definir C1/C2 con fases Docencia, ORD, EXT (3) → `ISW · Periodos` creado desde la app (visible también para Claude); faltan las fases
 
 Entregable: periodos creados y visibles en Google Calendar.
 
