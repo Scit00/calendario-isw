@@ -27,3 +27,66 @@ body {
   margin: 0 auto;
   padding: 1rem;
 }
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.tarjeta ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tarjeta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.muestra {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+button {
+  font: inherit;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 0;
+  background: #1e3a8a;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.secundario {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+[role='alert'] {
+  color: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  [role='alert'] {
+    color: #fca5a5;
+  }
+}

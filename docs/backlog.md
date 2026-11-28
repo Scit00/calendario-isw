@@ -8,17 +8,17 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecho
 - [x] T-01 Repo, Vite + React + TS, oxlint/Prettier, Vitest, Playwright (2)
 - [x] T-02 CI GitHub Actions (lint, tests, build) + despliegue GitHub Pages (2) → https://scit00.github.io/calendario-isw/
 - [x] T-03 PWA: manifest + service worker básico (1)
-- [~] T-04 Google Cloud: proyecto, OAuth client, permiso `calendar.app.created`, app "En producción" — **lo hace el usuario con guía** (2) → guía en `docs/guia-google-cloud.md`
+- [x] T-04 Google Cloud: proyecto, OAuth client, permiso `calendar.app.created`, app "En producción" — **lo hace el usuario con guía** (2) → guía en `docs/guia-google-cloud.md`. Client ID en `.env.local` y en la variable `VITE_GOOGLE_CLIENT_ID` del repo
 - [x] SPK-01 Prueba: qué campos escribe el conector de Claude (metadatos ocultos o solo descripción) (2) → solo descripción; el conector no crea calendarios
 
 Entregable: app vacía desplegada + convención validada con Claude.
 
 ## Sprint 1 — Autenticación y datos en Google
 
-- [ ] T-05 Login Google Identity Services + renovación silenciosa del token (3)
-- [ ] T-06 Cliente Google Calendar API: calendarios y eventos CRUD (5)
+- [~] T-05 Login Google Identity Services + renovación silenciosa del token (3) → `src/google/auth.ts`; falta probarlo con la cuenta real
+- [x] T-06 Cliente Google Calendar API: calendarios y eventos CRUD (5) → `src/google/calendarApi.ts`
 - [x] T-07 Módulo de convención: leer/escribir prefijos y línea `isw:` de la descripción (5) → `src/convencion/`, 23 tests
-- [ ] T-08 Crear (desde la app) `ISW · Periodos` y definir C1/C2 con fases Docencia, ORD, EXT (3)
+- [~] T-08 Crear (desde la app) `ISW · Periodos` y definir C1/C2 con fases Docencia, ORD, EXT (3) → botón para crear `ISW · Periodos`; faltan las fases
 
 Entregable: periodos creados y visibles en Google Calendar.
 

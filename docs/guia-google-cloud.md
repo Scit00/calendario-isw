@@ -37,7 +37,7 @@ No crees ni compartas un _client secret_: la app es estática y no lo usa.
 ## 5. En el proyecto
 
 - Copia `.env.example` a `.env.local` y pega el ID en `VITE_GOOGLE_CLIENT_ID`.
-- Para GitHub Pages: el ID se añadirá como variable del repositorio (`Settings → Secrets and variables → Actions → Variables`) cuando se haga el Sprint 1.
+- Para GitHub Pages: el ID está en la variable `VITE_GOOGLE_CLIENT_ID` del repositorio (ya configurada) y el CI la usa al compilar.
 
 ## Problemas típicos
 

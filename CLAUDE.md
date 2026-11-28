@@ -10,11 +10,10 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 ## Estado actual
 
-- Fase: Sprint 0 casi terminado. Hecho: T-01, T-02, T-03, SPK-01.
+- Sprint 0 terminado.
 - Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
-- Pendiente Sprint 0: T-04 (el usuario sigue `docs/guia-google-cloud.md` y pega el Client ID en `.env.local`).
-- Sprint 1 empezado: T-07 hecha (módulo de convención). T-05, T-06 y T-08 esperan al Client ID de Google (T-04).
-- Pendiente del usuario: T-04, ajustes de email en GitHub, y decidir si se recrea el repo para borrar 2 commits antiguos con su nombre (cfcdcf8, 8e26209) que GitHub aún sirve por SHA.
+- Sprint 1: T-06 y T-07 hechas. T-05 (login) hecha, pendiente de probar con la cuenta real del usuario. T-08: botón que crea `ISW · Periodos`; faltan las fases C1/C2. Por verificar: que `calendarList.list` funcione con el permiso `calendar.app.created`.
+- Pendiente del usuario: ajustes de email en GitHub, y decidir si se recrea el repo para borrar 2 commits antiguos con su nombre (cfcdcf8, 8e26209) que GitHub aún sirve por SHA.
 
 ## Reglas de trabajo
 
