@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1e3a8a"/>
+  <rect x="96" y="128" width="320" height="288" rx="32" fill="#ffffff"/>
+  <rect x="96" y="128" width="320" height="80" rx="32" fill="#3b82f6"/>
+  <rect x="96" y="176" width="320" height="32" fill="#3b82f6"/>
+  <rect x="160" y="96" width="32" height="72" rx="16" fill="#ffffff"/>
+  <rect x="320" y="96" width="32" height="72" rx="16" fill="#ffffff"/>
+  <text x="256" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="700" fill="#1e3a8a" text-anchor="middle">ISW</text>
+</svg>
