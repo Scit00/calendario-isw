@@ -17,7 +17,7 @@ Entregable: app vacía desplegada + convención validada con Claude.
 
 - [ ] T-05 Login Google Identity Services + renovación silenciosa del token (3)
 - [ ] T-06 Cliente Google Calendar API: calendarios y eventos CRUD (5)
-- [ ] T-07 Módulo de convención: leer/escribir prefijos y línea `isw:` de la descripción (5)
+- [x] T-07 Módulo de convención: leer/escribir prefijos y línea `isw:` de la descripción (5) → `src/convencion/`, 23 tests
 - [ ] T-08 Crear (desde la app) `ISW · Periodos` y definir C1/C2 con fases Docencia, ORD, EXT (3)
 
 Entregable: periodos creados y visibles en Google Calendar.

@@ -13,18 +13,20 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 - Fase: Sprint 0 casi terminado. Hecho: T-01, T-02, T-03, SPK-01.
 - Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
 - Pendiente Sprint 0: T-04 (el usuario sigue `docs/guia-google-cloud.md` y pega el Client ID en `.env.local`).
-- Siguiente: Sprint 1.
+- Sprint 1 empezado: T-07 hecha (módulo de convención). T-05, T-06 y T-08 esperan al Client ID de Google (T-04).
+- Pendiente del usuario: T-04, ajustes de email en GitHub, y decidir si se recrea el repo para borrar 2 commits antiguos con su nombre (cfcdcf8, 8e26209) que GitHub aún sirve por SHA.
 
 ## Reglas de trabajo
 
+- **El usuario es el cliente, no técnico.** Hablarle en lenguaje llano, sin jerga (nada de commit, OAuth, CI… sin explicarlo en una frase). Claude decide todo lo técnico por su cuenta y solo le pide lo que únicamente él puede hacer (iniciar sesión, aprobar algo en sus cuentas, decisiones de producto o irreversibles), con pasos de clic en clic.
 - Responder en español, breve y con listas.
-- Al terminar una tarea: marcarla en `docs/backlog.md` y actualizar "Estado actual" aquí.
+- Al terminar una tarea: marcarla en `docs/backlog.md`, actualizar "Estado actual" aquí, y **hacer commit + push a `main` sin preguntar** (autorizado por el usuario el 2026-11-28), con lint, formato y tests en verde. Después comprobar que el CI pasa. Nunca forzar push ni borrar nada en GitHub sin preguntar.
 - Toda decisión nueva o cambio de requisitos → añadir entrada en `docs/decisiones.md` y reflejarlo en `docs/requisitos.md`.
 - No reabrir decisiones registradas salvo que el usuario lo pida.
 - Google Calendar es la única fuente de datos; respetar siempre la convención de `docs/requisitos.md` §4, también al crear eventos desde el chat.
 - Nunca modificar eventos a partir de correos sin confirmación explícita del usuario.
 - La configuración de Google Cloud (OAuth, credenciales) la hace el usuario; Claude solo guía.
-- El usuario quiere revisar el código de cada sprint (sobre todo Sprint 3 y 5): explicar las partes no obvias.
+- Al acabar cada entrega, enseñar el resultado de forma visible (qué puede hacer ya en la app), no el código.
 
 ## Notas
 
