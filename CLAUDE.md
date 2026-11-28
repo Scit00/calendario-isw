@@ -10,7 +10,7 @@ App personal de calendario académico para el grado de Ingeniería de Software. 
 
 ## Estado actual
 
-- **CAMBIO DE RUMBO (2026-11-28):** pasar a app de escritorio (Electron) con los datos en un archivo local `calendario.json` (portátil / OneDrive / Google Drive). Todo lo de Google Calendar queda obsoleto. **Seguir `docs/prompt-app-escritorio.md`** (Sprint A en adelante). Lo de abajo describe el estado anterior.
+- **CAMBIO DE RUMBO (2026-11-28):** pasar a app de escritorio (Electron) con los datos en un archivo local `calendario.json` (portátil / OneDrive / Google Drive). Se hará como **proyecto nuevo desde cero, en otra carpeta**, con el encargo autocontenido `docs/prompt-app-escritorio.md`. Este repo queda como la versión web anterior (Google Calendar); lo de abajo describe su estado.
 
 - Sprint 0 terminado.
 - Repo: https://github.com/Scit00/calendario-isw (público) · App: https://scit00.github.io/calendario-isw/
